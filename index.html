@@ -3,78 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#030504" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="BLACKTHORNE" />
-  <title>BLACKTHORNE // COMMS TERMINAL</title>
+  <meta name="apple-mobile-web-app-title" content="SIGINT // BT-04" />
+  <title>BLACKTHORNE // SIGINT FIELD RELAY</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Cpath d='M32 6L52 14V30C52 44 43 54 32 58C21 54 12 44 12 30V14L32 6Z' fill='none' stroke='%23E5E5E5' stroke-width='3'/%3E%3Ccircle cx='32' cy='31' r='11' fill='none' stroke='%23D71921' stroke-width='2.5'/%3E%3Cline x1='32' y1='14' x2='32' y2='48' stroke='%23E5E5E5' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <!-- Inline Crown & Crosshair Tactical Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23030504'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2300FF66' stroke-width='2' stroke-dasharray='6 4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23FFB000' stroke-width='2'/%3E%3Cline x1='32' y1='4' x2='32' y2='60' stroke='%2300FF66' stroke-width='1.5'/%3E%3Cline x1='4' y1='32' x2='60' y2='32' stroke='%2300FF66' stroke-width='1.5'/%3E%3C/svg%3E" />
 
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22BLACKTHORNE%20%2F%2F%20COMMS%20TERMINAL%22%2C%22short_name%22%3A%22BLACKTHORNE%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520fill%3D%27%2523000000%27%2F%253E%253Cpath%2520d%3D%27M256%252048L416%2520112V240C416%2520352%2520344%2520432%2520256%2520464C168%2520432%252096%2520352%252096%2520240V112L256%252048Z%27%2520fill%3D%27none%27%2520stroke%3D%27%2523E5E5E5%27%2520stroke-width%3D%2720%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27248%27%2520r%3D%2788%27%2520fill%3D%27none%27%2520stroke%3D%27%2523D71921%27%2520stroke-width%3D%2718%27%2F%253E%253Cline%2520x1%3D%27256%27%2520y1%3D%27112%27%2520x2%3D%27256%27%2520y2%3D%27384%27%2520stroke%3D%27%2523E5E5E5%27%2520stroke-width%3D%2718%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <!-- PWA Manifest for Standalone Full-Screen App Mode -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22BLACKTHORNE%20%2F%2F%20SIGINT%20RELAY%22%2C%22short_name%22%3A%22BT-SIGINT%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23030504%22%2C%22theme_color%22%3A%22%23030504%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520fill%3D%27%2523030504%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27256%27%2520r%3D%27176%27%2520fill%3D%27none%27%2520stroke%3D%27%252300FF66%27%2520stroke-width%3D%2714%27%2520stroke-dasharray%3D%2732%252024%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27256%27%2520r%3D%2776%27%2520fill%3D%27none%27%2520stroke%3D%27%2523FFB000%27%2520stroke-width%3D%2714%27%2F%253E%253Cline%2520x1%3D%27256%27%2520y1%3D%2732%27%2520x2%3D%27256%27%2520y2%3D%27480%27%2520stroke%3D%27%252300FF66%27%2520stroke-width%3D%2710%27%2F%253E%253Cline%2520x1%3D%2732%27%2520y1%3D%27256%27%2520x2%3D%27480%27%2520y2%3D%27256%27%2520stroke%3D%27%252300FF66%27%2520stroke-width%3D%2710%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
+  <!-- Fonts: Condensed Military Stencil Header + Technical Monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-void: #000000;
-      --bg-panel: #080808;
-      --bg-elevated: #101010;
-      --border-dim: #1e1e1e;
-      --border-bright: #333333;
-      --text-primary: #e5e5e5;
-      --text-muted: #777777;
-      --accent-red: #d71921;
-      --accent-red-dim: rgba(215, 25, 33, 0.16);
-      --accent-green: #00e676;
-      --accent-green-dim: rgba(0, 230, 118, 0.12);
-      --accent-amber: #ffb300;
-      --font-dot: 'DotGothic16', monospace;
-      --font-mono: 'JetBrains Mono', monospace;
+      --bg-abyss: #030504;
+      --bg-deck: #070b09;
+      --bg-card: #0b110e;
+      --bg-input: #050807;
+      --line-dim: #15241c;
+      --line-mid: #223b2e;
+      --phosphor: #00ff66;
+      --phosphor-soft: rgba(0, 255, 102, 0.10);
+      --phosphor-dim: #5d8a70;
+      --amber: #ffb000;
+      --amber-soft: rgba(255, 176, 0, 0.12);
+      --crimson: #ff2a3c;
+      --crimson-soft: rgba(255, 42, 60, 0.14);
+      --text-main: #d8ebe0;
+      --font-hud: 'Chakra Petch', sans-serif;
+      --font-code: 'IBM Plex Mono', monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       height: 100%;
       width: 100%;
-      background-color: var(--bg-void);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
+      background-color: var(--bg-abyss);
+      color: var(--text-main);
+      font-family: var(--font-code);
       overflow: hidden;
       font-size: 13px;
     }
 
+    /* Subtle CRT Scanline & Radar Sweep Effect */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18) 0px,
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+      );
       pointer-events: none;
-      z-index: 0;
+      z-index: 20;
     }
 
-    .app-shell {
+    .sigint-frame {
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
       height: 100dvh;
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      border-left: 1px solid var(--border-dim);
-      border-right: 1px solid var(--border-dim);
-      background: var(--bg-void);
+      background: var(--bg-abyss);
+      border-left: 1px solid var(--line-dim);
+      border-right: 1px solid var(--line-dim);
     }
 
-    .telemetry-header {
-      border-bottom: 1px solid var(--border-dim);
-      background: var(--bg-panel);
+    /* ================= TOP COMMAND RIBBON ================= */
+    .hud-header {
+      background: var(--bg-deck);
+      border-bottom: 1px solid var(--line-mid);
       padding: 10px 14px;
       display: flex;
       flex-direction: column;
@@ -82,173 +97,340 @@
       flex-shrink: 0;
     }
 
-    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand-block { display: flex; align-items: center; gap: 10px; }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-red);
-      box-shadow: 0 0 8px var(--accent-red);
-      transition: all 0.25s ease;
-    }
-
-    .status-dot.secure { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
-    .brand-title { font-family: var(--font-dot); font-size: 16px; letter-spacing: 2px; text-transform: uppercase; }
-    .brand-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 1px; }
-    .clock-strip { display: flex; align-items: center; gap: 12px; font-size: 11px; color: var(--text-muted); }
-    .clock-pill { background: var(--bg-void); border: 1px solid var(--border-dim); padding: 3px 7px; letter-spacing: 0.5px; }
-    .clock-pill span { color: var(--text-primary); font-weight: 700; }
-
-    .telemetry-controls {
+    .hud-row-primary {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 10px;
+    }
+
+    .emblem-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .radar-beacon {
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid var(--amber);
+      background: var(--amber-soft);
+      transform: rotate(45deg);
+      transition: all 0.25s ease;
+    }
+
+    .radar-beacon.online {
+      border-color: var(--phosphor);
+      background: var(--phosphor);
+      box-shadow: 0 0 10px var(--phosphor);
+    }
+
+    .hud-title {
+      font-family: var(--font-hud);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .hud-subtitle {
+      font-size: 10px;
+      color: var(--phosphor-dim);
+      letter-spacing: 1px;
+    }
+
+    .telemetry-clocks {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .time-box {
+      background: var(--bg-input);
+      border: 1px solid var(--line-dim);
+      padding: 3px 8px;
+      color: var(--phosphor-dim);
+    }
+
+    .time-box strong {
+      color: var(--phosphor);
+      font-weight: 700;
+    }
+
+    .hud-row-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
       padding-top: 6px;
-      border-top: 1px dashed var(--border-dim);
+      border-top: 1px solid var(--line-dim);
     }
 
-    .crypto-badge {
+    .link-state-tag {
       font-size: 10px;
-      padding: 3px 7px;
-      border: 1px solid var(--border-dim);
-      background: var(--bg-void);
-      color: var(--text-muted);
-      letter-spacing: 0.8px;
+      padding: 3px 8px;
+      border: 1px solid var(--line-mid);
+      background: var(--bg-input);
+      color: var(--amber);
+      letter-spacing: 1px;
     }
 
-    .crypto-badge.active {
-      border-color: rgba(0, 230, 118, 0.35);
-      color: var(--accent-green);
-      background: var(--accent-green-dim);
+    .link-state-tag.encrypted {
+      border-color: var(--phosphor);
+      color: var(--phosphor);
+      background: var(--phosphor-soft);
     }
 
-    .control-group { display: flex; align-items: center; gap: 6px; }
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-    .btn-tac {
-      background: var(--bg-void);
-      color: var(--text-primary);
-      border: 1px solid var(--border-bright);
-      padding: 4px 8px;
-      font-family: var(--font-mono);
+    .hud-btn {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--line-mid);
+      padding: 4px 9px;
+      font-family: var(--font-code);
       font-size: 10px;
       letter-spacing: 0.8px;
       cursor: pointer;
       text-transform: uppercase;
+      transition: all 0.15s ease;
     }
 
-    .btn-tac:hover { background: var(--bg-elevated); border-color: var(--text-primary); }
-    .btn-tac.active-toggle { border-color: var(--accent-amber); color: var(--accent-amber); }
-    .btn-panic { background: var(--accent-red-dim); color: var(--accent-red); border: 1px solid var(--accent-red); font-weight: 700; }
-    .btn-panic:hover { background: var(--accent-red); color: #000000; }
+    .hud-btn:hover {
+      border-color: var(--phosphor);
+      color: var(--phosphor);
+    }
 
-    .gate-screen {
+    .hud-btn.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .hud-btn.scram {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      font-weight: 700;
+    }
+
+    .hud-btn.scram:hover {
+      background: var(--crimson);
+      color: #000000;
+    }
+
+    /* ================= TACTICAL ACCESS GATE ================= */
+    .access-gate {
       flex: 1;
       overflow-y: auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .gate-card {
+    .access-panel {
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-bright);
+      max-width: 470px;
+      background: var(--bg-deck);
+      border: 1px solid var(--line-mid);
+      box-shadow: 0 0 30px rgba(0, 255, 102, 0.04);
       padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+      position: relative;
     }
 
-    .gate-classification {
-      font-size: 10px;
-      color: var(--accent-red);
-      letter-spacing: 1.5px;
-      border-bottom: 1px solid var(--border-dim);
-      padding-bottom: 8px;
+    /* Corner Brackets */
+    .access-panel::before,
+    .access-panel::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--phosphor);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .access-panel::before {
+      top: -1px;
+      left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+    .access-panel::after {
+      bottom: -1px;
+      right: -1px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .clearance-banner {
       display: flex;
       justify-content: space-between;
-    }
-
-    .gate-heading { font-family: var(--font-dot); font-size: 22px; letter-spacing: 2px; line-height: 1.3; }
-    .gate-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
-
-    .field-group { display: flex; flex-direction: column; gap: 6px; }
-    .field-label { font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; }
-
-    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .preset-chip {
-      background: var(--bg-void);
-      border: 1px solid var(--border-dim);
-      color: var(--text-muted);
-      font-family: var(--font-mono);
       font-size: 10px;
-      padding: 4px 8px;
-      cursor: pointer;
-    }
-    .preset-chip:hover, .preset-chip.active { border-color: var(--text-primary); color: var(--text-primary); background: var(--bg-elevated); }
-
-    .input-tac {
-      width: 100%;
-      background: var(--bg-void);
-      border: 1px solid var(--border-bright);
-      color: var(--text-primary);
-      padding: 10px 12px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      outline: none;
-      letter-spacing: 0.5px;
+      color: var(--amber);
+      letter-spacing: 1.4px;
+      border-bottom: 1px solid var(--line-dim);
+      padding-bottom: 8px;
     }
 
-    .input-tac:focus { border-color: var(--text-primary); }
-
-    .btn-primary-tac {
-      width: 100%;
-      padding: 12px;
-      background: var(--text-primary);
-      color: #000000;
-      border: none;
-      font-family: var(--font-dot);
-      font-size: 15px;
-      letter-spacing: 2px;
-      cursor: pointer;
+    .panel-heading {
+      font-family: var(--font-hud);
+      font-size: 22px;
+      letter-spacing: 1.8px;
+      color: var(--phosphor);
       text-transform: uppercase;
     }
 
-    .btn-primary-tac:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    .error-banner {
+    .panel-brief {
       font-size: 11px;
-      color: var(--accent-red);
-      background: var(--accent-red-dim);
-      border: 1px solid var(--accent-red);
+      color: var(--phosphor-dim);
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--phosphor-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .operative-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .op-card {
+      background: var(--bg-input);
+      border: 1px solid var(--line-dim);
       padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-code);
+      transition: all 0.15s ease;
+    }
+
+    .op-card:hover {
+      border-color: var(--line-mid);
+      background: var(--bg-card);
+    }
+
+    .op-card.selected {
+      border-color: var(--phosphor);
+      background: var(--phosphor-soft);
+    }
+
+    .op-card-name {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .op-card.selected .op-card-name {
+      color: var(--phosphor);
+    }
+
+    .op-card-role {
+      display: block;
+      font-size: 9px;
+      color: var(--phosphor-dim);
+      margin-top: 2px;
+    }
+
+    .sig-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--line-mid);
+      color: var(--phosphor);
+      padding: 10px 12px;
+      font-family: var(--font-code);
+      font-size: 13px;
+      outline: none;
+      letter-spacing: 0.6px;
+    }
+
+    .sig-input::placeholder {
+      color: #365242;
+    }
+
+    .sig-input:focus {
+      border-color: var(--phosphor);
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.12);
+    }
+
+    .btn-engage {
+      width: 100%;
+      padding: 13px;
+      background: var(--phosphor);
+      color: #020503;
+      border: none;
+      font-family: var(--font-hud);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
+    }
+
+    .btn-engage:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .alert-box {
+      font-size: 11px;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson);
+      padding: 9px 11px;
       display: none;
       word-break: break-word;
     }
 
-    .terminal-view { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+    /* ================= LIVE INTERCEPT / COMMS DECK ================= */
+    .comms-deck {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-    .channel-subbar {
-      background: var(--bg-void);
-      border-bottom: 1px solid var(--border-dim);
+    .freq-strip {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--line-dim);
       padding: 6px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--phosphor-dim);
       flex-shrink: 0;
     }
 
-    .channel-subbar strong { color: var(--text-primary); }
+    .freq-strip strong {
+      color: var(--phosphor);
+    }
 
-    .feed-container {
+    .packet-stream {
       flex: 1;
       overflow-y: auto;
       padding: 14px;
@@ -258,66 +440,101 @@
       scroll-behavior: smooth;
     }
 
-    .system-notice {
+    .telemetry-log {
       font-size: 11px;
-      color: var(--text-muted);
-      border-left: 2px solid var(--border-bright);
-      padding: 4px 10px;
+      color: var(--phosphor-dim);
+      border-left: 2px solid var(--phosphor);
+      background: var(--phosphor-soft);
+      padding: 6px 10px;
       line-height: 1.5;
     }
 
-    .msg-packet {
-      border: 1px solid var(--border-dim);
-      background: var(--bg-panel);
+    .tx-frame {
+      border: 1px solid var(--line-mid);
+      background: var(--bg-deck);
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       max-width: 88%;
-      animation: packetIn 0.18s ease-out;
+      animation: frameSlide 0.16s ease-out;
     }
 
-    @keyframes packetIn {
+    @keyframes frameSlide {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .msg-packet.self { align-self: flex-end; border-color: #2c2c2c; background: #0c0c0c; }
-    .msg-packet.other { align-self: flex-start; border-left: 2px solid var(--accent-red); }
+    .tx-frame.outbound {
+      align-self: flex-end;
+      border-right: 3px solid var(--phosphor);
+    }
 
-    .msg-meta {
+    .tx-frame.inbound {
+      align-self: flex-start;
+      border-left: 3px solid var(--amber);
+    }
+
+    .tx-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       font-size: 10px;
-      color: var(--text-muted);
+      color: var(--phosphor-dim);
     }
 
-    .msg-sender { color: var(--text-primary); font-weight: 700; letter-spacing: 0.6px; }
-    .msg-packet.other .msg-sender { color: var(--accent-red); }
-    .msg-ttl { color: var(--accent-amber); font-weight: 700; }
+    .tx-callsign {
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--phosphor);
+    }
 
-    .msg-body { font-size: 13px; line-height: 1.5; color: var(--text-primary); word-break: break-word; white-space: pre-wrap; }
-    .msg-body.decrypt-error { color: var(--accent-red); font-size: 11px; letter-spacing: 0.5px; }
+    .tx-frame.inbound .tx-callsign {
+      color: var(--amber);
+    }
 
-    .msg-hex {
+    .tx-burn {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .tx-payload {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .tx-payload.bad-key {
+      color: var(--crimson);
+      font-size: 11px;
+    }
+
+    .tx-cipher {
       font-size: 10px;
-      color: var(--accent-green);
-      background: var(--bg-void);
-      border: 1px dashed var(--border-dim);
+      color: var(--phosphor);
+      background: var(--bg-input);
+      border: 1px dashed var(--line-mid);
       padding: 6px;
       word-break: break-all;
       line-height: 1.4;
       display: none;
     }
 
-    .hex-mode .msg-hex { display: block; }
-    .hex-mode .msg-body { display: none; }
+    .cipher-view .tx-cipher {
+      display: block;
+    }
 
-    .composer-area {
-      border-top: 1px solid var(--border-dim);
-      background: var(--bg-panel);
+    .cipher-view .tx-payload {
+      display: none;
+    }
+
+    /* ================= TRANSMISSION COMPOSER ================= */
+    .tx-console {
+      border-top: 1px solid var(--line-mid);
+      background: var(--bg-deck);
       padding: 10px 14px;
       display: flex;
       flex-direction: column;
@@ -325,178 +542,216 @@
       flex-shrink: 0;
     }
 
-    .macro-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-    .macro-strip::-webkit-scrollbar { display: none; }
+    .quick-codes {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
 
-    .macro-chip {
-      background: var(--bg-void);
-      border: 1px solid var(--border-dim);
-      color: var(--text-muted);
-      font-family: var(--font-mono);
+    .quick-codes::-webkit-scrollbar {
+      display: none;
+    }
+
+    .code-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--line-dim);
+      color: var(--phosphor-dim);
+      font-family: var(--font-code);
       font-size: 10px;
       padding: 4px 8px;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .macro-chip:hover { border-color: var(--text-primary); color: var(--text-primary); }
-    .input-row { display: flex; gap: 6px; align-items: stretch; }
+    .code-pill:hover {
+      border-color: var(--phosphor);
+      color: var(--phosphor);
+    }
 
-    .ttl-select {
-      background: var(--bg-void);
-      border: 1px solid var(--border-bright);
-      color: var(--accent-amber);
-      font-family: var(--font-mono);
+    .tx-bar {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .burn-select {
+      background: var(--bg-input);
+      border: 1px solid var(--line-mid);
+      color: var(--amber);
+      font-family: var(--font-code);
       font-size: 11px;
       padding: 0 8px;
       outline: none;
       cursor: pointer;
     }
 
-    .msg-input {
+    .tx-input {
       flex: 1;
-      background: var(--bg-void);
-      border: 1px solid var(--border-bright);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
+      background: var(--bg-input);
+      border: 1px solid var(--line-mid);
+      color: var(--text-main);
+      font-family: var(--font-code);
       font-size: 13px;
       padding: 10px 12px;
       outline: none;
       min-width: 0;
     }
 
-    .msg-input:focus { border-color: var(--text-primary); }
+    .tx-input:focus {
+      border-color: var(--phosphor);
+    }
 
-    .btn-transmit {
-      background: var(--text-primary);
-      color: #000000;
+    .btn-burst {
+      background: var(--phosphor);
+      color: #020503;
       border: none;
-      font-family: var(--font-dot);
+      font-family: var(--font-hud);
       font-size: 14px;
+      font-weight: 700;
       letter-spacing: 1.5px;
       padding: 0 16px;
       cursor: pointer;
-      font-weight: 700;
     }
 
     @media (max-width: 600px) {
-      .clock-strip { display: none; }
-      .brand-title { font-size: 14px; }
-      .msg-packet { max-width: 94%; }
+      .telemetry-clocks {
+        display: none;
+      }
+      .hud-title {
+        font-size: 15px;
+      }
+      .tx-frame {
+        max-width: 94%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="telemetry-header">
-      <div class="header-top">
-        <div class="brand-block">
-          <div id="statusDot" class="status-dot"></div>
+  <div class="sigint-frame">
+    <!-- TOP COMMAND RIBBON -->
+    <header class="hud-header">
+      <div class="hud-row-primary">
+        <div class="emblem-wrap">
+          <div id="radarBeacon" class="radar-beacon"></div>
           <div>
-            <div class="brand-title">BLACKTHORNE // COMMS</div>
-            <div class="brand-sub">HM GOV SECTION 04 // ZERO-KNOWLEDGE RELAY</div>
+            <div class="hud-title">BLACKTHORNE // SIGINT</div>
+            <div class="hud-subtitle">UK EYES ONLY // ENCRYPTED BURST RELAY</div>
           </div>
         </div>
-        <div class="clock-strip">
-          <div class="clock-pill">ZULU <span id="clockZulu">--:--:--</span></div>
-          <div class="clock-pill">DXB <span id="clockDubai">--:--:--</span></div>
+        <div class="telemetry-clocks">
+          <div class="time-box">UTC <strong id="clockUtc">--:--:--</strong></div>
+          <div class="time-box">GST <strong id="clockGst">--:--:--</strong></div>
         </div>
       </div>
 
-      <div class="telemetry-controls">
-        <div id="cryptoBadge" class="crypto-badge">LOCKED // NO KEY IN MEMORY</div>
-        <div class="control-group">
-          <button id="btnAudio" class="btn-tac" type="button">AUDIO: ON</button>
-          <button id="btnHex" class="btn-tac" type="button" style="display:none;">HEX: OFF</button>
-          <button id="btnPurge" class="btn-tac" type="button" style="display:none;">PURGE</button>
-          <button id="btnPanic" class="btn-tac btn-panic" type="button" style="display:none;">PANIC LOCK</button>
+      <div class="hud-row-secondary">
+        <div id="linkStateTag" class="link-state-tag">STANDBY // KEY REQUIRED</div>
+        <div class="hud-actions">
+          <button id="btnAudio" class="hud-btn" type="button">COMMS TONE: ON</button>
+          <button id="btnCipherView" class="hud-btn" type="button" style="display:none;">CIPHER: OFF</button>
+          <button id="btnWipeFeed" class="hud-btn" type="button" style="display:none;">WIPE LOG</button>
+          <button id="btnScram" class="hud-btn scram" type="button" style="display:none;">SCRAM LOCK</button>
         </div>
       </div>
     </header>
 
-    <!-- DIRECT CALLSIGN + CIPHER HANDSHAKE (NO GOOGLE LOGIN POPUP) -->
-    <main id="gateScreen" class="gate-screen">
-      <div class="gate-card">
-        <div class="gate-classification">
-          <span>CLASSIFICATION: UK EYES ONLY</span>
-          <span>NODE: 04-DXB/LDN</span>
+    <!-- DIRECT OPERATIVE HANDSHAKE (NO GOOGLE LOGIN UI) -->
+    <main id="accessGate" class="access-gate">
+      <div class="access-panel">
+        <div class="clearance-banner">
+          <span>SECTION 04 // TACTICAL LINK</span>
+          <span>CIPHER: AES-256-GCM</span>
         </div>
 
         <div>
-          <h1 class="gate-heading">OPERATIVE HANDSHAKE</h1>
-          <p class="gate-desc">
-            Select or enter your assigned Callsign, Frequency ID, and Shared Cipher Passphrase. All payloads encrypt locally via AES-256-GCM before transmission.
+          <h1 class="panel-heading">FIELD TERMINAL ACCESS</h1>
+          <p class="panel-brief">
+            Select your pre-assigned operative callsign, confirm frequency channel, and enter the shared cipher key. Payloads encrypt locally before transmission.
           </p>
         </div>
 
-        <div id="gateError" class="error-banner"></div>
+        <div id="gateAlert" class="alert-box"></div>
 
-        <!-- Step 1: Pre-assigned or Custom Callsign -->
-        <div class="field-group">
-          <label class="field-label" for="inputCallsign">
-            <span>01 // ASSIGNED CALLSIGN</span>
-            <span>TAP PRESET OR TYPE</span>
-          </label>
-          <div class="preset-row">
-            <button type="button" class="preset-chip" data-callsign="DIRECTOR // G-04">DIRECTOR</button>
-            <button type="button" class="preset-chip" data-callsign="VALKYRIE // C-02">VALKYRIE</button>
-            <button type="button" class="preset-chip" data-callsign="SPECTRE // M-03">SPECTRE</button>
-            <button type="button" class="preset-chip" data-callsign="VANGUARD // L-05">VANGUARD</button>
+        <!-- 01: Pre-assigned Operative Roster -->
+        <div class="field-block">
+          <div class="field-header">
+            <span>01 // ASSIGNED OPERATIVE</span>
+            <span>SELECT OR OVERRIDE</span>
           </div>
-          <input id="inputCallsign" class="input-tac" type="text" value="DIRECTOR // G-04" placeholder="Enter Callsign..." maxlength="24" />
+          <div class="operative-grid">
+            <button type="button" class="op-card selected" data-callsign="DIRECTOR // G-04">
+              <span class="op-card-name">DIRECTOR // G-04</span>
+              <span class="op-card-role">COMMAND LEAD</span>
+            </button>
+            <button type="button" class="op-card" data-callsign="VALKYRIE // C-02">
+              <span class="op-card-name">VALKYRIE // C-02</span>
+              <span class="op-card-role">OPERATIONS</span>
+            </button>
+            <button type="button" class="op-card" data-callsign="SPECTRE // M-03">
+              <span class="op-card-name">SPECTRE // M-03</span>
+              <span class="op-card-role">FIELD INTEL</span>
+            </button>
+            <button type="button" class="op-card" data-callsign="VANGUARD // L-05">
+              <span class="op-card-name">VANGUARD // L-05</span>
+              <span class="op-card-role">RECON UNIT</span>
+            </button>
+          </div>
+          <input id="inputCallsign" class="sig-input" type="text" value="DIRECTOR // G-04" placeholder="Custom Callsign..." maxlength="24" />
         </div>
 
-        <!-- Step 2: Frequency ID -->
-        <div class="field-group">
-          <label class="field-label" for="inputRoomId">
-            <span>02 // FREQUENCY / CHANNEL ID</span>
-            <span>SHARED ROOM</span>
-          </label>
-          <input id="inputRoomId" class="input-tac" type="text" value="UNIT-04" placeholder="e.g. UNIT-04" maxlength="32" />
+        <!-- 02: Frequency Channel -->
+        <div class="field-block">
+          <div class="field-header">
+            <span>02 // FREQUENCY CHANNEL</span>
+            <span>SHARED ROOM ID</span>
+          </div>
+          <input id="inputRoomId" class="sig-input" type="text" value="UNIT-04" placeholder="e.g. UNIT-04" maxlength="32" />
         </div>
 
-        <!-- Step 3: AES Passphrase -->
-        <div class="field-group">
-          <label class="field-label" for="inputPassphrase">
-            <span>03 // AES-256 CIPHER PASSPHRASE</span>
-            <span>RAM ONLY // NEVER STORED</span>
-          </label>
-          <input id="inputPassphrase" class="input-tac" type="password" placeholder="Enter shared secret cipher key..." />
+        <!-- 03: Cipher Key -->
+        <div class="field-block">
+          <div class="field-header">
+            <span>03 // SHARED CIPHER KEY</span>
+            <span>VOLATILE RAM ONLY</span>
+          </div>
+          <input id="inputPassphrase" class="sig-input" type="password" placeholder="Enter secret channel passphrase..." />
         </div>
 
-        <button id="btnConnect" class="btn-primary-tac" type="button" disabled>
-          INITIALIZE ENCRYPTED LINK
+        <button id="btnEngage" class="btn-engage" type="button" disabled>
+          ESTABLISH SECURE CHANNEL
         </button>
       </div>
     </main>
 
-    <!-- ACTIVE ENCRYPTED TERMINAL -->
-    <section id="terminalView" class="terminal-view">
-      <div class="channel-subbar">
-        <div>FREQ: <strong id="activeChannelLabel">--</strong> // OP: <strong id="activeCallsignLabel">--</strong></div>
-        <div id="packetCountLabel">0 PACKETS</div>
+    <!-- ACTIVE ENCRYPTED COMMS DECK -->
+    <section id="commsDeck" class="comms-deck">
+      <div class="freq-strip">
+        <div>FREQ: <strong id="activeFreqLabel">--</strong> // CALLSIGN: <strong id="activeOpLabel">--</strong></div>
+        <div id="frameCountLabel">0 FRAMES</div>
       </div>
 
-      <div id="feedContainer" class="feed-container"></div>
+      <div id="packetStream" class="packet-stream"></div>
 
-      <form id="composerForm" class="composer-area">
-        <div class="macro-strip">
-          <button class="macro-chip" type="button" data-macro="[STATUS: CLEAR]">[STATUS: CLEAR]</button>
-          <button class="macro-chip" type="button" data-macro="[EYES ONLY]">[EYES ONLY]</button>
-          <button class="macro-chip" type="button" data-macro="[CALL WHEN SECURE]">[CALL WHEN SECURE]</button>
-          <button class="macro-chip" type="button" data-macro="[ON ROUTE // ETA 15M]">[ON ROUTE // ETA 15M]</button>
-          <button class="macro-chip" type="button" data-macro="[BURNER COMPROMISED // SWITCH FREQ]">[BURNER COMPROMISED]</button>
+      <form id="txConsole" class="tx-console">
+        <div class="quick-codes">
+          <button class="code-pill" type="button" data-code="[ALL CLEAR]">[ALL CLEAR]</button>
+          <button class="code-pill" type="button" data-code="[EYES ONLY]">[EYES ONLY]</button>
+          <button class="code-pill" type="button" data-code="[VOICE CALL WHEN CLEAR]">[VOICE CALL WHEN CLEAR]</button>
+          <button class="code-pill" type="button" data-code="[EN ROUTE // ETA 15M]">[EN ROUTE // ETA 15M]</button>
+          <button class="code-pill" type="button" data-code="[CHANGE FREQUENCY]">[CHANGE FREQUENCY]</button>
         </div>
 
-        <div class="input-row">
-          <select id="selectTtl" class="ttl-select" title="Self-Destruct Timer">
-            <option value="0">PERSIST</option>
-            <option value="30">BURN 30S</option>
-            <option value="300">BURN 5M</option>
-            <option value="3600">BURN 1H</option>
+        <div class="tx-bar">
+          <select id="selectBurn" class="burn-select" title="Auto-Destruct Timer">
+            <option value="0">KEEP</option>
+            <option value="30">30S BURN</option>
+            <option value="300">5M BURN</option>
+            <option value="3600">1H BURN</option>
           </select>
-          <input id="msgInput" class="msg-input" type="text" placeholder="Transmit encrypted payload..." autocomplete="off" required />
-          <button class="btn-transmit" type="submit">SEND</button>
+          <input id="txInput" class="tx-input" type="text" placeholder="Enter burst transmission..." autocomplete="off" required />
+          <button class="btn-burst" type="submit">BURST</button>
         </div>
       </form>
     </section>
@@ -520,89 +775,105 @@
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     // =========================================================================
-    // PASTE YOUR EXACT firebaseConfig FROM PROJECT SETTINGS -> YOUR APPS -> CONFIG
+    // LIVE FIREBASE CONFIG FOR PROJECT: blackthornecomms-1da49
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "PASTE_YOUR_EXACT_API_KEY_HERE",
+      apiKey: "AIzaSyCtpKx3u8ys0gLE7NudmlMFY8HGewxgfF4",
       authDomain: "blackthornecomms-1da49.firebaseapp.com",
       projectId: "blackthornecomms-1da49",
       storageBucket: "blackthornecomms-1da49.firebasestorage.app",
       messagingSenderId: "338462111800",
-      appId: "1:338462111800:web:3b2c6a7b91b218c4dd0ecd"
+      appId: "1:338462111800:web:3b2c6a7b91b218c4dd0ecd",
+      measurementId: "G-PJYGS8KEP7"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Persistent device ID so your own messages align right even across reloads
-    let deviceOperativeId = localStorage.getItem("bt_device_id");
-    if (!deviceOperativeId) {
-      deviceOperativeId = "OP-" + crypto.randomUUID().slice(0, 8).toUpperCase();
-      localStorage.setItem("bt_device_id", deviceOperativeId);
+    // Unique persistent device tag so outbound vs inbound messages stay aligned
+    let deviceId = localStorage.getItem("bt_sigint_device");
+    if (!deviceId) {
+      deviceId = "TERM-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+      localStorage.setItem("bt_sigint_device", deviceId);
     }
 
     let cryptoKey = null;
     let activeChannelId = null;
     let unsubscribeFeed = null;
     let audioEnabled = true;
-    let hexMode = false;
-    let renderedPackets = [];
+    let cipherView = false;
+    let frameCache = [];
 
     const el = {
-      statusDot: document.getElementById("statusDot"),
-      cryptoBadge: document.getElementById("cryptoBadge"),
+      radarBeacon: document.getElementById("radarBeacon"),
+      linkStateTag: document.getElementById("linkStateTag"),
       btnAudio: document.getElementById("btnAudio"),
-      btnHex: document.getElementById("btnHex"),
-      btnPurge: document.getElementById("btnPurge"),
-      btnPanic: document.getElementById("btnPanic"),
-      gateScreen: document.getElementById("gateScreen"),
-      gateError: document.getElementById("gateError"),
+      btnCipherView: document.getElementById("btnCipherView"),
+      btnWipeFeed: document.getElementById("btnWipeFeed"),
+      btnScram: document.getElementById("btnScram"),
+      accessGate: document.getElementById("accessGate"),
+      gateAlert: document.getElementById("gateAlert"),
       inputCallsign: document.getElementById("inputCallsign"),
       inputRoomId: document.getElementById("inputRoomId"),
       inputPassphrase: document.getElementById("inputPassphrase"),
-      btnConnect: document.getElementById("btnConnect"),
-      terminalView: document.getElementById("terminalView"),
-      activeChannelLabel: document.getElementById("activeChannelLabel"),
-      activeCallsignLabel: document.getElementById("activeCallsignLabel"),
-      packetCountLabel: document.getElementById("packetCountLabel"),
-      feedContainer: document.getElementById("feedContainer"),
-      composerForm: document.getElementById("composerForm"),
-      selectTtl: document.getElementById("selectTtl"),
-      msgInput: document.getElementById("msgInput")
+      btnEngage: document.getElementById("btnEngage"),
+      commsDeck: document.getElementById("commsDeck"),
+      activeFreqLabel: document.getElementById("activeFreqLabel"),
+      activeOpLabel: document.getElementById("activeOpLabel"),
+      frameCountLabel: document.getElementById("frameCountLabel"),
+      packetStream: document.getElementById("packetStream"),
+      txConsole: document.getElementById("txConsole"),
+      selectBurn: document.getElementById("selectBurn"),
+      txInput: document.getElementById("txInput")
     };
 
-    // Restore saved callsign & room (supports ?op=CALLSIGN URL parameter too!)
-    const urlParams = new URLSearchParams(window.location.search);
-    const urlCallsign = urlParams.get("op");
-    if (urlCallsign) {
-      el.inputCallsign.value = urlCallsign.toUpperCase();
-    } else if (localStorage.getItem("bt_callsign")) {
-      el.inputCallsign.value = localStorage.getItem("bt_callsign");
+    // Support URL parameter ?op=CALLSIGN or saved callsign
+    const params = new URLSearchParams(window.location.search);
+    const urlOp = params.get("op");
+    if (urlOp) {
+      el.inputCallsign.value = urlOp.toUpperCase();
+    } else if (localStorage.getItem("bt_sigint_callsign")) {
+      el.inputCallsign.value = localStorage.getItem("bt_sigint_callsign");
     }
-    if (localStorage.getItem("bt_room")) {
-      el.inputRoomId.value = localStorage.getItem("bt_room");
+    if (localStorage.getItem("bt_sigint_room")) {
+      el.inputRoomId.value = localStorage.getItem("bt_sigint_room");
     }
 
-    // Preset callsign chips
-    document.querySelectorAll(".preset-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        el.inputCallsign.value = chip.dataset.callsign;
-        playBlip(920, 0.03);
-        validateConnectReady();
+    function syncCardSelection() {
+      const current = el.inputCallsign.value.trim().toUpperCase();
+      document.querySelectorAll(".op-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.callsign === current);
+      });
+    }
+    syncCardSelection();
+
+    document.querySelectorAll(".op-card").forEach(card => {
+      card.addEventListener("click", () => {
+        el.inputCallsign.value = card.dataset.callsign;
+        syncCardSelection();
+        playTone(940, 0.03);
+        checkFormReady();
       });
     });
 
-    function updateClocks() {
-      const now = new Date();
-      document.getElementById("clockZulu").textContent = now.toISOString().substring(11, 19);
-      document.getElementById("clockDubai").textContent = new Date(now.getTime() + 4 * 3600 * 1000).toISOString().substring(11, 19);
-    }
-    setInterval(updateClocks, 1000);
-    updateClocks();
+    el.inputCallsign.addEventListener("input", () => {
+      syncCardSelection();
+      checkFormReady();
+    });
 
+    // Live UTC & Dubai GST Clocks
+    function tickClocks() {
+      const now = new Date();
+      document.getElementById("clockUtc").textContent = now.toISOString().substring(11, 19);
+      document.getElementById("clockGst").textContent = new Date(now.getTime() + 4 * 3600 * 1000).toISOString().substring(11, 19);
+    }
+    setInterval(tickClocks, 1000);
+    tickClocks();
+
+    // Synthesized Telemetry Audio
     let audioCtx = null;
-    function playBlip(freq = 880, duration = 0.045, type = "sine") {
+    function playTone(freq = 880, duration = 0.04, type = "sine") {
       if (!audioEnabled) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -610,7 +881,7 @@
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -621,286 +892,290 @@
 
     el.btnAudio.addEventListener("click", () => {
       audioEnabled = !audioEnabled;
-      el.btnAudio.textContent = audioEnabled ? "AUDIO: ON" : "AUDIO: OFF";
-      if (audioEnabled) playBlip(1040, 0.05);
+      el.btnAudio.textContent = audioEnabled ? "COMMS TONE: ON" : "COMMS TONE: OFF";
+      if (audioEnabled) playTone(1080, 0.04);
     });
 
-    // WebCrypto AES-256-GCM
+    // Client-Side AES-256-GCM Encryption
     const enc = new TextEncoder();
     const dec = new TextDecoder();
 
-    function bufToHex(buffer) {
-      return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    function toHex(buf) {
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function hexToBuf(hex) {
-      const bytes = new Uint8Array(hex.length / 2);
-      for (let i = 0; i < hex.length; i += 2) bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
-      return bytes.buffer;
+    function fromHex(hex) {
+      const arr = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < hex.length; i += 2) arr[i / 2] = parseInt(hex.substr(i, 2), 16);
+      return arr.buffer;
     }
 
-    async function deriveChannelKey(passphrase, channelSalt) {
-      const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+    async function deriveKey(passphrase, saltText) {
+      const rawKey = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveKey"]);
       return crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt: enc.encode("BLACKTHORNE-SALT::" + channelSalt), iterations: 100000, hash: "SHA-256" },
-        baseKey,
+        { name: "PBKDF2", salt: enc.encode("BT-SIGINT-SALT::" + saltText), iterations: 100000, hash: "SHA-256" },
+        rawKey,
         { name: "AES-GCM", length: 256 },
         false,
         ["encrypt", "decrypt"]
       );
     }
 
-    async function encryptPayload(plaintext, key) {
+    async function sealMessage(text, key) {
       const iv = crypto.getRandomValues(new Uint8Array(12));
-      const cipherBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(plaintext));
-      return { ivHex: bufToHex(iv), cipherHex: bufToHex(cipherBuffer) };
+      const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(text));
+      return { ivHex: toHex(iv), cipherHex: toHex(encrypted) };
     }
 
-    async function decryptPayload(cipherHex, ivHex, key) {
+    async function unsealMessage(cipherHex, ivHex, key) {
       try {
-        const plainBuffer = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: new Uint8Array(hexToBuf(ivHex)) },
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: new Uint8Array(fromHex(ivHex)) },
           key,
-          hexToBuf(cipherHex)
+          fromHex(cipherHex)
         );
-        return { ok: true, text: dec.decode(plainBuffer) };
+        return { ok: true, text: dec.decode(plain) };
       } catch (_) {
-        return { ok: false, text: "[DECRYPTION FAILED // INVALID CIPHER KEY]" };
+        return { ok: false, text: "[UNABLE TO DECRYPT // CIPHER KEY MISMATCH]" };
       }
     }
 
-    function showGateError(msg) {
-      el.gateError.textContent = msg;
-      el.gateError.style.display = msg ? "block" : "none";
+    function showAlert(msg) {
+      el.gateAlert.textContent = msg;
+      el.gateAlert.style.display = msg ? "block" : "none";
     }
 
-    function validateConnectReady() {
-      const hasCallsign = el.inputCallsign.value.trim().length >= 2;
-      const hasPass = el.inputPassphrase.value.trim().length >= 4;
-      const hasRoom = el.inputRoomId.value.trim().length >= 2;
-      el.btnConnect.disabled = !(hasCallsign && hasPass && hasRoom);
+    function checkFormReady() {
+      const okOp = el.inputCallsign.value.trim().length >= 2;
+      const okFreq = el.inputRoomId.value.trim().length >= 2;
+      const okKey = el.inputPassphrase.value.trim().length >= 4;
+      el.btnEngage.disabled = !(okOp && okFreq && okKey);
     }
 
-    el.inputCallsign.addEventListener("input", validateConnectReady);
-    el.inputPassphrase.addEventListener("input", validateConnectReady);
-    el.inputRoomId.addEventListener("input", validateConnectReady);
+    el.inputRoomId.addEventListener("input", checkFormReady);
+    el.inputPassphrase.addEventListener("input", checkFormReady);
 
-    el.btnConnect.addEventListener("click", async () => {
-      showGateError("");
-      const rawRoom = el.inputRoomId.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    // Connect Silently via Anonymous Auth + Derive Local AES Key
+    el.btnEngage.addEventListener("click", async () => {
+      showAlert("");
+      const freq = el.inputRoomId.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
       const passphrase = el.inputPassphrase.value;
       const callsign = el.inputCallsign.value.trim().toUpperCase();
 
-      localStorage.setItem("bt_callsign", callsign);
-      localStorage.setItem("bt_room", rawRoom);
-      activeChannelId = `ROOM_${rawRoom}`;
+      localStorage.setItem("bt_sigint_callsign", callsign);
+      localStorage.setItem("bt_sigint_room", freq);
+      activeChannelId = `ROOM_${freq}`;
 
-      el.btnConnect.disabled = true;
-      el.btnConnect.textContent = "ESTABLISHING SECURE HANDSHAKE...";
+      el.btnEngage.disabled = true;
+      el.btnEngage.textContent = "SYNCHRONIZING RELAY...";
 
       try {
-        // Silent background authentication (no Google popup needed)
         await signInAnonymously(auth);
-        cryptoKey = await deriveChannelKey(passphrase, activeChannelId);
+        cryptoKey = await deriveKey(passphrase, activeChannelId);
         el.inputPassphrase.value = "";
 
-        el.gateScreen.style.display = "none";
-        el.terminalView.style.display = "flex";
-        el.statusDot.classList.add("secure");
-        el.cryptoBadge.textContent = "AES-256-GCM // VERIFIED";
-        el.cryptoBadge.classList.add("active");
-        el.btnHex.style.display = "inline-block";
-        el.btnPurge.style.display = "inline-block";
-        el.btnPanic.style.display = "inline-block";
+        el.accessGate.style.display = "none";
+        el.commsDeck.style.display = "flex";
+        el.radarBeacon.classList.add("online");
+        el.linkStateTag.textContent = "LINK ACTIVE // AES-256-GCM";
+        el.linkStateTag.classList.add("encrypted");
 
-        el.activeChannelLabel.textContent = rawRoom;
-        el.activeCallsignLabel.textContent = callsign;
+        el.btnCipherView.style.display = "inline-block";
+        el.btnWipeFeed.style.display = "inline-block";
+        el.btnScram.style.display = "inline-block";
 
-        playBlip(660, 0.05);
-        setTimeout(() => playBlip(1120, 0.07), 65);
+        el.activeFreqLabel.textContent = freq;
+        el.activeOpLabel.textContent = callsign;
 
-        subscribeToChannel(activeChannelId);
+        playTone(720, 0.04);
+        setTimeout(() => playTone(1180, 0.06), 60);
+
+        listenToFrequency(activeChannelId);
       } catch (err) {
-        showGateError("CONNECTION ERROR: " + err.message);
-        el.btnConnect.disabled = false;
-        el.btnConnect.textContent = "INITIALIZE ENCRYPTED LINK";
+        showAlert("HANDSHAKE FAILED: " + err.message);
+        el.btnEngage.disabled = false;
+        el.btnEngage.textContent = "ESTABLISH SECURE CHANNEL";
       }
     });
 
-    function subscribeToChannel(channelId) {
+    function listenToFrequency(channelId) {
       if (unsubscribeFeed) unsubscribeFeed();
-      const msgsRef = collection(db, "channels", channelId, "messages");
-      const q = query(msgsRef, orderBy("createdAtMs", "asc"), limit(100));
+      const ref = collection(db, "channels", channelId, "messages");
+      const q = query(ref, orderBy("createdAtMs", "asc"), limit(100));
 
       unsubscribeFeed = onSnapshot(q, async (snapshot) => {
-        const nowMs = Date.now();
-        const packets = [];
+        const now = Date.now();
+        const frames = [];
 
         for (const docSnap of snapshot.docs) {
-          const data = docSnap.data();
-          if (data.expiresAtMs && data.expiresAtMs <= nowMs) {
+          const d = docSnap.data();
+          if (d.expiresAtMs && d.expiresAtMs <= now) {
             deleteDoc(doc(db, "channels", channelId, "messages", docSnap.id)).catch(() => {});
             continue;
           }
-          const decrypted = await decryptPayload(data.cipherHex, data.ivHex, cryptoKey);
-          packets.push({ id: docSnap.id, ...data, decryptedText: decrypted.text, decryptOk: decrypted.ok });
+          const result = await unsealMessage(d.cipherHex, d.ivHex, cryptoKey);
+          frames.push({ id: docSnap.id, ...d, text: result.text, ok: result.ok });
         }
 
-        if (packets.length > renderedPackets.length && renderedPackets.length > 0) {
-          const newest = packets[packets.length - 1];
-          if (newest.senderDeviceId !== deviceOperativeId) playBlip(1240, 0.06, "triangle");
+        if (frames.length > frameCache.length && frameCache.length > 0) {
+          const latest = frames[frames.length - 1];
+          if (latest.senderDeviceId !== deviceId) playTone(1320, 0.055, "triangle");
         }
 
-        renderedPackets = packets;
-        renderFeed();
+        frameCache = frames;
+        drawStream();
       }, (err) => {
-        showGateError("RELAY ERROR: " + err.message);
+        showAlert("RELAY STREAM ERROR: " + err.message);
       });
     }
 
-    function escapeHtml(str) {
+    function esc(str) {
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function renderFeed() {
-      const container = el.feedContainer;
-      const wasAtBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 60;
+    function drawStream() {
+      const stream = el.packetStream;
+      const nearBottom = stream.scrollHeight - stream.scrollTop - stream.clientHeight < 60;
 
-      container.innerHTML = `
-        <div class="system-notice">
-          SECURE TUNNEL ESTABLISHED [${activeChannelId}]. Payloads encrypted client-side via AES-256-GCM.
+      stream.innerHTML = `
+        <div class="telemetry-log">
+          CHANNEL [${activeChannelId}] LOCKED. Client-side AES-256-GCM encryption verified. No plaintext leaves this terminal.
         </div>
       `;
 
-      const nowMs = Date.now();
-      el.packetCountLabel.textContent = `${renderedPackets.length} PACKETS`;
+      const now = Date.now();
+      el.frameCountLabel.textContent = `${frameCache.length} FRAMES`;
 
-      for (const pkt of renderedPackets) {
-        const isSelf = pkt.senderDeviceId === deviceOperativeId;
-        const card = document.createElement("div");
-        card.className = `msg-packet ${isSelf ? "self" : "other"}`;
+      for (const f of frameCache) {
+        const outbound = f.senderDeviceId === deviceId;
+        const box = document.createElement("div");
+        box.className = `tx-frame ${outbound ? "outbound" : "inbound"}`;
 
-        const timeStr = pkt.createdAtMs ? new Date(pkt.createdAtMs).toISOString().substring(11, 19) + "Z" : "SYNCING...";
-        let ttlBadge = "";
-        if (pkt.expiresAtMs) {
-          const remSec = Math.max(0, Math.ceil((pkt.expiresAtMs - nowMs) / 1000));
-          ttlBadge = `<span class="msg-ttl" data-expires="${pkt.expiresAtMs}">BURN ${remSec}S</span>`;
+        const stamp = f.createdAtMs ? new Date(f.createdAtMs).toISOString().substring(11, 19) + " UTC" : "SYNCING";
+        let burnTag = "";
+        if (f.expiresAtMs) {
+          const left = Math.max(0, Math.ceil((f.expiresAtMs - now) / 1000));
+          burnTag = `<span class="tx-burn" data-exp="${f.expiresAtMs}">BURN ${left}S</span>`;
         }
 
-        card.innerHTML = `
-          <div class="msg-meta">
-            <span class="msg-sender">${escapeHtml(pkt.senderCallsign || "OPERATIVE")}</span>
-            <div>${ttlBadge} <span>${timeStr}</span></div>
+        box.innerHTML = `
+          <div class="tx-head">
+            <span class="tx-callsign">${esc(f.senderCallsign || "OPERATIVE")}</span>
+            <div>${burnTag} <span>${stamp}</span></div>
           </div>
-          <div class="msg-body ${pkt.decryptOk ? "" : "decrypt-error"}">${escapeHtml(pkt.decryptedText)}</div>
-          <div class="msg-hex">IV: ${pkt.ivHex}<br/>CIPHER: ${pkt.cipherHex}</div>
+          <div class="tx-payload ${f.ok ? "" : "bad-key"}">${esc(f.text)}</div>
+          <div class="tx-cipher">IV: ${f.ivHex}<br/>HEX: ${f.cipherHex}</div>
         `;
-        container.appendChild(card);
+        stream.appendChild(box);
       }
 
-      if (wasAtBottom || renderedPackets.length <= 2) container.scrollTop = container.scrollHeight;
+      if (nearBottom || frameCache.length <= 2) stream.scrollTop = stream.scrollHeight;
     }
 
+    // Countdown & Auto-Purge Expired Burn Messages
     setInterval(() => {
-      if (!activeChannelId || !renderedPackets.length) return;
-      const nowMs = Date.now();
-      let needsPurge = false;
-      document.querySelectorAll(".msg-ttl").forEach((badge) => {
-        const rem = Math.ceil((Number(badge.dataset.expires) - nowMs) / 1000);
-        if (rem <= 0) needsPurge = true;
-        else badge.textContent = `BURN ${rem}S`;
+      if (!activeChannelId || !frameCache.length) return;
+      const now = Date.now();
+      let purgeNeeded = false;
+      document.querySelectorAll(".tx-burn").forEach(tag => {
+        const left = Math.ceil((Number(tag.dataset.exp) - now) / 1000);
+        if (left <= 0) purgeNeeded = true;
+        else tag.textContent = `BURN ${left}S`;
       });
-      if (needsPurge) {
-        for (const pkt of renderedPackets) {
-          if (pkt.expiresAtMs && pkt.expiresAtMs <= nowMs) {
-            deleteDoc(doc(db, "channels", activeChannelId, "messages", pkt.id)).catch(() => {});
+      if (purgeNeeded) {
+        for (const f of frameCache) {
+          if (f.expiresAtMs && f.expiresAtMs <= now) {
+            deleteDoc(doc(db, "channels", activeChannelId, "messages", f.id)).catch(() => {});
           }
         }
       }
     }, 1000);
 
-    el.composerForm.addEventListener("submit", async (e) => {
+    // Transmit Burst
+    el.txConsole.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = el.msgInput.value.trim();
+      const text = el.txInput.value.trim();
       if (!text || !cryptoKey || !activeChannelId) return;
 
-      el.msgInput.value = "";
-      const ttlSeconds = Number(el.selectTtl.value);
-      const nowMs = Date.now();
-      const expiresAtMs = ttlSeconds > 0 ? nowMs + ttlSeconds * 1000 : null;
-      const callsign = (localStorage.getItem("bt_callsign") || "OPERATIVE").toUpperCase();
+      el.txInput.value = "";
+      const burnSec = Number(el.selectBurn.value);
+      const now = Date.now();
+      const expiresAtMs = burnSec > 0 ? now + burnSec * 1000 : null;
+      const callsign = (localStorage.getItem("bt_sigint_callsign") || "OPERATIVE").toUpperCase();
 
       try {
-        const encrypted = await encryptPayload(text, cryptoKey);
-        playBlip(820, 0.035);
+        const sealed = await sealMessage(text, cryptoKey);
+        playTone(860, 0.03);
 
         await addDoc(collection(db, "channels", activeChannelId, "messages"), {
-          cipherHex: encrypted.cipherHex,
-          ivHex: encrypted.ivHex,
+          cipherHex: sealed.cipherHex,
+          ivHex: sealed.ivHex,
           senderCallsign: callsign,
-          senderDeviceId: deviceOperativeId,
+          senderDeviceId: deviceId,
           createdAt: serverTimestamp(),
-          createdAtMs: nowMs,
+          createdAtMs: now,
           expiresAtMs
         });
       } catch (err) {
-        alert("TRANSMISSION FAILED: " + err.message);
+        alert("BURST FAILED: " + err.message);
       }
     });
 
-    document.querySelectorAll(".macro-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const macro = chip.dataset.macro;
-        el.msgInput.value = el.msgInput.value ? `${el.msgInput.value} ${macro}` : macro;
-        el.msgInput.focus();
-        playBlip(980, 0.025);
+    document.querySelectorAll(".code-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const code = pill.dataset.code;
+        el.txInput.value = el.txInput.value ? `${el.txInput.value} ${code}` : code;
+        el.txInput.focus();
+        playTone(1020, 0.025);
       });
     });
 
-    el.btnHex.addEventListener("click", () => {
-      hexMode = !hexMode;
-      el.btnHex.textContent = hexMode ? "HEX: ON" : "HEX: OFF";
-      el.btnHex.classList.toggle("active-toggle", hexMode);
-      el.feedContainer.classList.toggle("hex-mode", hexMode);
-      playBlip(740, 0.03);
+    el.btnCipherView.addEventListener("click", () => {
+      cipherView = !cipherView;
+      el.btnCipherView.textContent = cipherView ? "CIPHER: ON" : "CIPHER: OFF";
+      el.btnCipherView.classList.toggle("active", cipherView);
+      el.packetStream.classList.toggle("cipher-view", cipherView);
+      playTone(760, 0.03);
     });
 
-    el.btnPurge.addEventListener("click", async () => {
+    el.btnWipeFeed.addEventListener("click", async () => {
       if (!activeChannelId) return;
-      if (!confirm("PURGE ALL ENCRYPTED PACKETS IN THIS CHANNEL?")) return;
+      if (!confirm("WIPE ALL STORED PACKETS ON THIS FREQUENCY?")) return;
       try {
         const snap = await getDocs(collection(db, "channels", activeChannelId, "messages"));
-        await Promise.all(snap.docs.map((d) => deleteDoc(d.ref)));
-        playBlip(420, 0.12, "sawtooth");
+        await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+        playTone(410, 0.12, "sawtooth");
       } catch (err) {
-        alert("PURGE FAILED: " + err.message);
+        alert("WIPE FAILED: " + err.message);
       }
     });
 
-    function panicLock() {
+    function scramLock() {
       if (unsubscribeFeed) { unsubscribeFeed(); unsubscribeFeed = null; }
       cryptoKey = null;
       activeChannelId = null;
-      renderedPackets = [];
-      hexMode = false;
+      frameCache = [];
+      cipherView = false;
 
-      el.feedContainer.innerHTML = "";
-      el.feedContainer.classList.remove("hex-mode");
-      el.terminalView.style.display = "none";
-      el.gateScreen.style.display = "flex";
-      el.statusDot.classList.remove("secure");
-      el.cryptoBadge.textContent = "LOCKED // NO KEY IN MEMORY";
-      el.cryptoBadge.classList.remove("active");
-      el.btnHex.style.display = "none";
-      el.btnPurge.style.display = "none";
-      el.btnPanic.style.display = "none";
-      el.btnConnect.textContent = "INITIALIZE ENCRYPTED LINK";
-      validateConnectReady();
+      el.packetStream.innerHTML = "";
+      el.packetStream.classList.remove("cipher-view");
+      el.commsDeck.style.display = "none";
+      el.accessGate.style.display = "flex";
+      el.radarBeacon.classList.remove("online");
+      el.linkStateTag.textContent = "STANDBY // KEY REQUIRED";
+      el.linkStateTag.classList.remove("encrypted");
+      el.btnCipherView.style.display = "none";
+      el.btnCipherView.textContent = "CIPHER: OFF";
+      el.btnCipherView.classList.remove("active");
+      el.btnWipeFeed.style.display = "none";
+      el.btnScram.style.display = "none";
+      el.btnEngage.textContent = "ESTABLISH SECURE CHANNEL";
+      checkFormReady();
     }
 
-    el.btnPanic.addEventListener("click", () => {
-      playBlip(320, 0.15, "sawtooth");
-      panicLock();
+    el.btnScram.addEventListener("click", () => {
+      playTone(300, 0.15, "sawtooth");
+      scramLock();
     });
   </script>
 </body>
