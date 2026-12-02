@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BLACKTHORNE" />
+  <title>BLACKTHORNE // COMMS TERMINAL</title>
+
+  <!-- Inline Tactical Crest Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Cpath d='M32 6L52 14V30C52 44 43 54 32 58C21 54 12 44 12 30V14L32 6Z' fill='none' stroke='%23E5E5E5' stroke-width='3'/%3E%3Ccircle cx='32' cy='31' r='11' fill='none' stroke='%23D71921' stroke-width='2.5'/%3E%3Cline x1='32' y1='14' x2='32' y2='48' stroke='%23E5E5E5' stroke-width='2.5'/%3E%3C/svg%3E" />
+
+  <!-- PWA Manifest via Data URI so single-file deploy works immediately -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22BLACKTHORNE%20%2F%2F%20COMMS%20TERMINAL%22%2C%22short_name%22%3A%22BLACKTHORNE%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520fill%3D%27%2523000000%27%2F%253E%253Cpath%2520d%3D%27M256%252048L416%2520112V240C416%2520352%2520344%2520432%2520256%2520464C168%2520432%252096%2520352%252096%2520240V112L256%252048Z%27%2520fill%3D%27none%27%2520stroke%3D%27%2523E5E5E5%27%2520stroke-width%3D%2720%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27248%27%2520r%3D%2788%27%2520fill%3D%27none%27%2520stroke%3D%27%2523D71921%27%2520stroke-width%3D%2718%27%2F%253E%253Cline%2520x1%3D%27256%27%2520y1%3D%27112%27%2520x2%3D%27256%27%2520y2%3D%27384%27%2520stroke%3D%27%2523E5E5E5%27%2520stroke-width%3D%2718%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <!-- Fonts: Nothing Dot Matrix + Tactical Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-panel: #080808;
+      --bg-elevated: #101010;
+      --border-dim: #1e1e1e;
+      --border-bright: #333333;
+      --text-primary: #e5e5e5;
+      --text-muted: #777777;
+      --accent-red: #d71921;
+      --accent-red-dim: rgba(215, 25, 33, 0.16);
+      --accent-green: #00e676;
+      --accent-green-dim: rgba(0, 230, 118, 0.12);
+      --accent-amber: #ffb300;
+      --font-dot: 'DotGothic16', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      overflow: hidden;
+      font-size: 13px;
+    }
+
+    /* Subtle CRT / Tactical Grid Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 960px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border-dim);
+      border-right: 1px solid var(--border-dim);
+      background: var(--bg-void);
+    }
+
+    /* ================= HEADER / TELEMETRY BAR ================= */
+    .telemetry-header {
+      border-bottom: 1px solid var(--border-dim);
+      background: var(--bg-panel);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 8px var(--accent-red);
+      transition: all 0.25s ease;
+    }
+
+    .status-dot.secure {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    .brand-title {
+      font-family: var(--font-dot);
+      font-size: 16px;
+      letter-spacing: 2px;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .clock-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .clock-pill {
+      background: var(--bg-void);
+      border: 1px solid var(--border-dim);
+      padding: 3px 7px;
+      letter-spacing: 0.5px;
+    }
+
+    .clock-pill span {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .telemetry-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-dim);
+    }
+
+    .crypto-badge {
+      font-size: 10px;
+      padding: 3px 7px;
+      border: 1px solid var(--border-dim);
+      background: var(--bg-void);
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+    }
+
+    .crypto-badge.active {
+      border-color: rgba(0, 230, 118, 0.35);
+      color: var(--accent-green);
+      background: var(--accent-green-dim);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-tac {
+      background: var(--bg-void);
+      color: var(--text-primary);
+      border: 1px solid var(--border-bright);
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
+    }
+
+    .btn-tac:hover {
+      background: var(--bg-elevated);
+      border-color: var(--text-primary);
+    }
+
+    .btn-tac.active-toggle {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .btn-panic {
+      background: var(--accent-red-dim);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red);
+      font-weight: 700;
+    }
+
+    .btn-panic:hover {
+      background: var(--accent-red);
+      color: #000000;
+    }
+
+    /* ================= AUTH / HANDSHAKE GATE ================= */
+    .gate-screen {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .gate-classification {
+      font-size: 10px;
+      color: var(--accent-red);
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid var(--border-dim);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .gate-heading {
+      font-family: var(--font-dot);
+      font-size: 22px;
+      letter-spacing: 2px;
+      line-height: 1.3;
+    }
+
+    .gate-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .auth-box {
+      background: var(--bg-void);
+      border: 1px solid var(--border-dim);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .input-tac {
+      width: 100%;
+      background: var(--bg-void);
+      border: 1px solid var(--border-bright);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+      letter-spacing: 0.5px;
+    }
+
+    .input-tac:focus {
+      border-color: var(--text-primary);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 9px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-dim);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mode-btn.selected {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .btn-primary-tac {
+      width: 100%;
+      padding: 12px;
+      background: var(--text-primary);
+      color: #000000;
+      border: none;
+      font-family: var(--font-dot);
+      font-size: 15px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary-tac:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-google {
+      width: 100%;
+      padding: 10px;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-bright);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-google:hover {
+      border-color: var(--text-primary);
+    }
+
+    .error-banner {
+      font-size: 11px;
+      color: var(--accent-red);
+      background: var(--accent-red-dim);
+      border: 1px solid var(--accent-red);
+      padding: 8px 10px;
+      display: none;
+    }
+
+    /* ================= COMMS FEED ================= */
+    .terminal-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .channel-subbar {
+      background: var(--bg-void);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .channel-subbar strong {
+      color: var(--text-primary);
+    }
+
+    .feed-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .system-notice {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-left: 2px solid var(--border-bright);
+      padding: 4px 10px;
+      line-height: 1.5;
+    }
+
+    .msg-packet {
+      border: 1px solid var(--border-dim);
+      background: var(--bg-panel);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 88%;
+      animation: packetIn 0.18s ease-out;
+    }
+
+    @keyframes packetIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-packet.self {
+      align-self: flex-end;
+      border-color: #2c2c2c;
+      background: #0c0c0c;
+    }
+
+    .msg-packet.other {
+      align-self: flex-start;
+      border-left: 2px solid var(--accent-red);
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .msg-sender {
+      color: var(--text-primary);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .msg-packet.other .msg-sender {
+      color: var(--accent-red);
+    }
+
+    .msg-ttl {
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .msg-body {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .msg-body.decrypt-error {
+      color: var(--accent-red);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    .msg-hex {
+      font-size: 10px;
+      color: var(--accent-green);
+      background: var(--bg-void);
+      border: 1px dashed var(--border-dim);
+      padding: 6px;
+      word-break: break-all;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .hex-mode .msg-hex {
+      display: block;
+    }
+
+    .hex-mode .msg-body {
+      display: none;
+    }
+
+    /* ================= COMPOSER / FOOTER ================= */
+    .composer-area {
+      border-top: 1px solid var(--border-dim);
+      background: var(--bg-panel);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .macro-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .macro-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .macro-chip {
+      background: var(--bg-void);
+      border: 1px solid var(--border-dim);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 4px 8px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .macro-chip:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .ttl-select {
+      background: var(--bg-void);
+      border: 1px solid var(--border-bright);
+      color: var(--accent-amber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 0 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .msg-input {
+      flex: 1;
+      background: var(--bg-void);
+      border: 1px solid var(--border-bright);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 10px 12px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .msg-input:focus {
+      border-color: var(--text-primary);
+    }
+
+    .btn-transmit {
+      background: var(--text-primary);
+      color: #000000;
+      border: none;
+      font-family: var(--font-dot);
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      padding: 0 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-transmit:active {
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .clock-strip {
+        display: none;
+      }
+      .brand-title {
+        font-size: 14px;
+      }
+      .msg-packet {
+        max-width: 94%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP TELEMETRY HEADER -->
+    <header class="telemetry-header">
+      <div class="header-top">
+        <div class="brand-block">
+          <div id="statusDot" class="status-dot"></div>
+          <div>
+            <div class="brand-title">BLACKTHORNE // COMMS</div>
+            <div class="brand-sub">HM GOV SECTION 04 // ZERO-KNOWLEDGE RELAY</div>
+          </div>
+        </div>
+        <div class="clock-strip">
+          <div class="clock-pill">ZULU <span id="clockZulu">--:--:--</span></div>
+          <div class="clock-pill">DXB <span id="clockDubai">--:--:--</span></div>
+        </div>
+      </div>
+
+      <div class="telemetry-controls">
+        <div id="cryptoBadge" class="crypto-badge">LOCKED // NO KEY IN MEMORY</div>
+        <div class="control-group">
+          <button id="btnAudio" class="btn-tac" type="button">AUDIO: ON</button>
+          <button id="btnHex" class="btn-tac" type="button" style="display:none;">HEX: OFF</button>
+          <button id="btnPurge" class="btn-tac" type="button" style="display:none;">PURGE</button>
+          <button id="btnPanic" class="btn-tac btn-panic" type="button" style="display:none;">PANIC LOCK</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HANDSHAKE / LOGIN GATE -->
+    <main id="gateScreen" class="gate-screen">
+      <div class="gate-card">
+        <div class="gate-classification">
+          <span>CLASSIFICATION: UK EYES ONLY</span>
+          <span>NODE: 04-DXB/LDN</span>
+        </div>
+
+        <div>
+          <h1 class="gate-heading">OPERATIVE HANDSHAKE</h1>
+          <p class="gate-desc">
+            Authenticate identity via Google Clearance, then supply a shared Frequency ID and Cipher Key. All payloads are encrypted locally via AES-256-GCM prior to relay.
+          </p>
+        </div>
+
+        <div id="gateError" class="error-banner"></div>
+
+        <!-- Step 1: Google Auth -->
+        <div class="auth-box">
+          <div class="field-label">
+            <span>01 // IDENTITY CLEARANCE</span>
+            <span id="authStatusLabel" style="color: var(--accent-red);">UNVERIFIED</span>
+          </div>
+          <div id="signedOutView">
+            <button id="btnGoogleSignIn" class="btn-google" type="button">
+              <span>[ SIGN IN WITH GOOGLE CLEARANCE ]</span>
+            </button>
+          </div>
+          <div id="signedInView" class="auth-user-row" style="display:none;">
+            <span id="userEmailDisplay" style="color: var(--accent-green);"></span>
+            <button id="btnSignOut" class="btn-tac" type="button">REVOKE</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Callsign -->
+        <div class="field-group">
+          <label class="field-label" for="inputCallsign">
+            <span>02 // OPERATIVE CALLSIGN</span>
+            <span>VISIBLE TO CHANNEL</span>
+          </label>
+          <input id="inputCallsign" class="input-tac" type="text" placeholder="e.g. DIRECTOR / G-04" maxlength="24" />
+        </div>
+
+        <!-- Step 3: Channel Mode -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>03 // RELAY TOPOLOGY</span>
+          </div>
+          <div class="mode-switch">
+            <button id="modeCovert" class="mode-btn selected" type="button">COVERT ROOM (SHARED)</button>
+            <button id="modeVault" class="mode-btn" type="button">PERSONAL VAULT (SOLO)</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Frequency ID -->
+        <div id="roomFieldGroup" class="field-group">
+          <label class="field-label" for="inputRoomId">
+            <span>04 // FREQUENCY / CHANNEL ID</span>
+            <span>CASE-INSENSITIVE</span>
+          </label>
+          <input id="inputRoomId" class="input-tac" type="text" value="UNIT-04" placeholder="e.g. UNIT-04" maxlength="32" />
+        </div>
+
+        <!-- Step 5: AES Passphrase -->
+        <div class="field-group">
+          <label class="field-label" for="inputPassphrase">
+            <span>05 // AES-256 CIPHER PASSPHRASE</span>
+            <span>RAM ONLY // NEVER STORED</span>
+          </label>
+          <input id="inputPassphrase" class="input-tac" type="password" placeholder="Enter shared secret cipher key..." />
+        </div>
+
+        <button id="btnConnect" class="btn-primary-tac" type="button" disabled>
+          INITIALIZE ENCRYPTED LINK
+        </button>
+      </div>
+    </main>
+
+    <!-- ACTIVE ENCRYPTED TERMINAL -->
+    <section id="terminalView" class="terminal-view">
+      <div class="channel-subbar">
+        <div>FREQ: <strong id="activeChannelLabel">--</strong> // OP: <strong id="activeCallsignLabel">--</strong></div>
+        <div id="packetCountLabel">0 PACKETS</div>
+      </div>
+
+      <div id="feedContainer" class="feed-container">
+        <div class="system-notice">
+          SECURE TUNNEL ESTABLISHED. End-to-end WebCrypto AES-256-GCM active. Messages decrypt strictly in local volatile memory.
+        </div>
+      </div>
+
+      <form id="composerForm" class="composer-area">
+        <div class="macro-strip">
+          <button class="macro-chip" type="button" data-macro="[STATUS: CLEAR]">[STATUS: CLEAR]</button>
+          <button class="macro-chip" type="button" data-macro="[EYES ONLY]">[EYES ONLY]</button>
+          <button class="macro-chip" type="button" data-macro="[CALL WHEN SECURE]">[CALL WHEN SECURE]</button>
+          <button class="macro-chip" type="button" data-macro="[ON ROUTE // ETA 15M]">[ON ROUTE // ETA 15M]</button>
+          <button class="macro-chip" type="button" data-macro="[BURNER COMPROMISED // SWITCH FREQ]">[BURNER COMPROMISED]</button>
+        </div>
+
+        <div class="input-row">
+          <select id="selectTtl" class="ttl-select" title="Self-Destruct Timer">
+            <option value="0">PERSIST</option>
+            <option value="30">BURN 30S</option>
+            <option value="300">BURN 5M</option>
+            <option value="3600">BURN 1H</option>
+          </select>
+          <input id="msgInput" class="msg-input" type="text" placeholder="Transmit encrypted payload..." autocomplete="off" required />
+          <button class="btn-transmit" type="submit">SEND</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- FIREBASE MODULAR SDK (v11.0.2) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      query,
+      orderBy,
+      limit,
+      onSnapshot,
+      deleteDoc,
+      doc,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // =========================================================================
+    // LIVE FIREBASE CONFIG FOR PROJECT: blackthornecomms-1da49
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCtpKx3u8ys0gLE7NudnLMFY8HGmwxgfF4",
+      authDomain: "blackthornecomms-1da49.firebaseapp.com",
+      projectId: "blackthornecomms-1da49",
+      storageBucket: "blackthornecomms-1da49.firebasestorage.app",
+      messagingSenderId: "338462111800",
+      appId: "1:338462111800:web:3b2c6a7b91b218c4dd0ecd",
+      measurementId: "G-PJYGS8KEP7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    // =========================================================================
+    // STATE & DOM REFERENCES
+    // =========================================================================
+    let currentUser = null;
+    let cryptoKey = null;
+    let activeChannelId = null;
+    let activeMode = "covert"; // "covert" | "vault"
+    let unsubscribeFeed = null;
+    let audioEnabled = true;
+    let hexMode = false;
+    let renderedPackets = [];
+
+    const el = {
+      statusDot: document.getElementById("statusDot"),
+      cryptoBadge: document.getElementById("cryptoBadge"),
+      btnAudio: document.getElementById("btnAudio"),
+      btnHex: document.getElementById("btnHex"),
+      btnPurge: document.getElementById("btnPurge"),
+      btnPanic: document.getElementById("btnPanic"),
+      gateScreen: document.getElementById("gateScreen"),
+      gateError: document.getElementById("gateError"),
+      authStatusLabel: document.getElementById("authStatusLabel"),
+      signedOutView: document.getElementById("signedOutView"),
+      signedInView: document.getElementById("signedInView"),
+      userEmailDisplay: document.getElementById("userEmailDisplay"),
+      btnGoogleSignIn: document.getElementById("btnGoogleSignIn"),
+      btnSignOut: document.getElementById("btnSignOut"),
+      inputCallsign: document.getElementById("inputCallsign"),
+      modeCovert: document.getElementById("modeCovert"),
+      modeVault: document.getElementById("modeVault"),
+      roomFieldGroup: document.getElementById("roomFieldGroup"),
+      inputRoomId: document.getElementById("inputRoomId"),
+      inputPassphrase: document.getElementById("inputPassphrase"),
+      btnConnect: document.getElementById("btnConnect"),
+      terminalView: document.getElementById("terminalView"),
+      activeChannelLabel: document.getElementById("activeChannelLabel"),
+      activeCallsignLabel: document.getElementById("activeCallsignLabel"),
+      packetCountLabel: document.getElementById("packetCountLabel"),
+      feedContainer: document.getElementById("feedContainer"),
+      composerForm: document.getElementById("composerForm"),
+      selectTtl: document.getElementById("selectTtl"),
+      msgInput: document.getElementById("msgInput")
+    };
+
+    // Restore saved callsign & room preference
+    el.inputCallsign.value = localStorage.getItem("bt_callsign") || "";
+    el.inputRoomId.value = localStorage.getItem("bt_room") || "UNIT-04";
+
+    // =========================================================================
+    // TELEMETRY CLOCKS (ZULU + DUBAI GST)
+    // =========================================================================
+    function updateClocks() {
+      const now = new Date();
+      const zulu = now.toISOString().substring(11, 19);
+      const dubai = new Date(now.getTime() + 4 * 3600 * 1000).toISOString().substring(11, 19);
+      document.getElementById("clockZulu").textContent = zulu;
+      document.getElementById("clockDubai").textContent = dubai;
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    // =========================================================================
+    // TACTICAL SYNTHESIZER AUDIO (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+    function playBlip(freq = 880, duration = 0.045, type = "sine") {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    el.btnAudio.addEventListener("click", () => {
+      audioEnabled = !audioEnabled;
+      el.btnAudio.textContent = audioEnabled ? "AUDIO: ON" : "AUDIO: OFF";
+      if (audioEnabled) playBlip(1040, 0.05);
+    });
+
+    // =========================================================================
+    // WEB CRYPTO API: PBKDF2 + AES-256-GCM ZERO-KNOWLEDGE ENCRYPTION
+    // =========================================================================
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    function bufToHex(buffer) {
+      return Array.from(new Uint8Array(buffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function hexToBuf(hex) {
+      const bytes = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < hex.length; i += 2) {
+        bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
+      }
+      return bytes.buffer;
+    }
+
+    async function deriveChannelKey(passphrase, channelSalt) {
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passphrase),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: enc.encode("BLACKTHORNE-SALT::" + channelSalt),
+          iterations: 100000,
+          hash: "SHA-256"
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptPayload(plaintext, key) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cipherBuffer = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        enc.encode(plaintext)
+      );
+      return {
+        ivHex: bufToHex(iv),
+        cipherHex: bufToHex(cipherBuffer)
+      };
+    }
+
+    async function decryptPayload(cipherHex, ivHex, key) {
+      try {
+        const plainBuffer = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: new Uint8Array(hexToBuf(ivHex)) },
+          key,
+          hexToBuf(cipherHex)
+        );
+        return { ok: true, text: dec.decode(plainBuffer) };
+      } catch (_) {
+        return { ok: false, text: "[DECRYPTION FAILED // INVALID CIPHER KEY]" };
+      }
+    }
+
+    // =========================================================================
+    // AUTHENTICATION HANDLERS
+    // =========================================================================
+    function showGateError(msg) {
+      el.gateError.textContent = msg;
+      el.gateError.style.display = msg ? "block" : "none";
+    }
+
+    function validateConnectReady() {
+      const hasUser = Boolean(currentUser);
+      const hasPass = el.inputPassphrase.value.trim().length >= 4;
+      const hasRoom = activeMode === "vault" || el.inputRoomId.value.trim().length >= 2;
+      el.btnConnect.disabled = !(hasUser && hasPass && hasRoom);
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        el.authStatusLabel.textContent = "VERIFIED";
+        el.authStatusLabel.style.color = "var(--accent-green)";
+        el.signedOutView.style.display = "none";
+        el.signedInView.style.display = "flex";
+        el.userEmailDisplay.textContent = user.email;
+        if (!el.inputCallsign.value && user.displayName) {
+          el.inputCallsign.value = user.displayName.split(" ")[0].toUpperCase();
+        }
+      } else {
+        el.authStatusLabel.textContent = "UNVERIFIED";
+        el.authStatusLabel.style.color = "var(--accent-red)";
+        el.signedOutView.style.display = "block";
+        el.signedInView.style.display = "none";
+        panicLock();
+      }
+      validateConnectReady();
+    });
+
+    el.btnGoogleSignIn.addEventListener("click", async () => {
+      showGateError("");
+      try {
+        await signInWithPopup(auth, provider);
+        playBlip(960, 0.06);
+      } catch (err) {
+        showGateError("AUTH ERROR: " + err.message);
+      }
+    });
+
+    el.btnSignOut.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    el.modeCovert.addEventListener("click", () => {
+      activeMode = "covert";
+      el.modeCovert.classList.add("selected");
+      el.modeVault.classList.remove("selected");
+      el.roomFieldGroup.style.display = "flex";
+      validateConnectReady();
+    });
+
+    el.modeVault.addEventListener("click", () => {
+      activeMode = "vault";
+      el.modeVault.classList.add("selected");
+      el.modeCovert.classList.remove("selected");
+      el.roomFieldGroup.style.display = "none";
+      validateConnectReady();
+    });
+
+    el.inputPassphrase.addEventListener("input", validateConnectReady);
+    el.inputRoomId.addEventListener("input", validateConnectReady);
+
+    // =========================================================================
+    // CONNECT TO ENCRYPTED CHANNEL
+    // =========================================================================
+    el.btnConnect.addEventListener("click", async () => {
+      if (!currentUser) return;
+      showGateError("");
+
+      const rawRoom = el.inputRoomId.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const passphrase = el.inputPassphrase.value;
+      const callsign = (el.inputCallsign.value.trim() || "OPERATIVE").toUpperCase();
+
+      localStorage.setItem("bt_callsign", callsign);
+      if (rawRoom) localStorage.setItem("bt_room", rawRoom);
+
+      activeChannelId = activeMode === "vault"
+        ? `VAULT_${currentUser.uid}`
+        : `ROOM_${rawRoom}`;
+
+      el.btnConnect.disabled = true;
+      el.btnConnect.textContent = "DERIVING AES-256 KEY...";
+
+      try {
+        cryptoKey = await deriveChannelKey(passphrase, activeChannelId);
+        // Wipe plaintext passphrase from input immediately
+        el.inputPassphrase.value = "";
+
+        // Switch UI to Active Terminal
+        el.gateScreen.style.display = "none";
+        el.terminalView.style.display = "flex";
+        el.statusDot.classList.add("secure");
+        el.cryptoBadge.textContent = "AES-256-GCM // VERIFIED";
+        el.cryptoBadge.classList.add("active");
+        el.btnHex.style.display = "inline-block";
+        el.btnPurge.style.display = "inline-block";
+        el.btnPanic.style.display = "inline-block";
+
+        el.activeChannelLabel.textContent = activeMode === "vault" ? "PERSONAL VAULT" : rawRoom;
+        el.activeCallsignLabel.textContent = callsign;
+
+        playBlip(660, 0.05);
+        setTimeout(() => playBlip(1120, 0.07), 65);
+
+        subscribeToChannel(activeChannelId);
+      } catch (err) {
+        showGateError("CRYPTO INITIALIZATION FAILED: " + err.message);
+        el.btnConnect.disabled = false;
+        el.btnConnect.textContent = "INITIALIZE ENCRYPTED LINK";
+      }
+    });
+
+    // =========================================================================
+    // REAL-TIME FIRESTORE LISTENER & RENDERING
+    // =========================================================================
+    function subscribeToChannel(channelId) {
+      if (unsubscribeFeed) unsubscribeFeed();
+
+      const msgsRef = collection(db, "channels", channelId, "messages");
+      const q = query(msgsRef, orderBy("createdAtMs", "asc"), limit(100));
+
+      unsubscribeFeed = onSnapshot(q, async (snapshot) => {
+        const nowMs = Date.now();
+        const packets = [];
+
+        for (const docSnap of snapshot.docs) {
+          const data = docSnap.data();
+          // Auto-delete expired burn-on-read packets
+          if (data.expiresAtMs && data.expiresAtMs <= nowMs) {
+            deleteDoc(doc(db, "channels", channelId, "messages", docSnap.id)).catch(() => {});
+            continue;
+          }
+
+          const decrypted = await decryptPayload(data.cipherHex, data.ivHex, cryptoKey);
+          packets.push({
+            id: docSnap.id,
+            ...data,
+            decryptedText: decrypted.text,
+            decryptOk: decrypted.ok
+          });
+        }
+
+        if (packets.length > renderedPackets.length && renderedPackets.length > 0) {
+          const newest = packets[packets.length - 1];
+          if (newest.senderUid !== currentUser.uid) {
+            playBlip(1240, 0.06, "triangle");
+          }
+        }
+
+        renderedPackets = packets;
+        renderFeed();
+      }, (err) => {
+        showGateError("FIRESTORE RELAY ERROR: " + err.message);
+      });
+    }
+
+    function renderFeed() {
+      const container = el.feedContainer;
+      const wasAtBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 60;
+
+      // Keep initial notice
+      container.innerHTML = `
+        <div class="system-notice">
+          SECURE TUNNEL ESTABLISHED [${activeChannelId}]. Payloads encrypted client-side via AES-256-GCM.
+        </div>
+      `;
+
+      const nowMs = Date.now();
+      el.packetCountLabel.textContent = `${renderedPackets.length} PACKETS`;
+
+      for (const pkt of renderedPackets) {
+        const isSelf = pkt.senderUid === currentUser.uid;
+        const card = document.createElement("div");
+        card.className = `msg-packet ${isSelf ? "self" : "other"}`;
+
+        const timeStr = pkt.createdAtMs
+          ? new Date(pkt.createdAtMs).toISOString().substring(11, 19) + "Z"
+          : "SYNCING...";
+
+        let ttlBadge = "";
+        if (pkt.expiresAtMs) {
+          const remSec = Math.max(0, Math.ceil((pkt.expiresAtMs - nowMs) / 1000));
+          ttlBadge = `<span class="msg-ttl" data-expires="${pkt.expiresAtMs}">BURN ${remSec}S</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="msg-meta">
+            <span class="msg-sender">${escapeHtml(pkt.senderCallsign || "OPERATIVE")}</span>
+            <div>${ttlBadge} <span>${timeStr}</span></div>
+          </div>
+          <div class="msg-body ${pkt.decryptOk ? "" : "decrypt-error"}">${escapeHtml(pkt.decryptedText)}</div>
+          <div class="msg-hex">IV: ${pkt.ivHex}<br/>CIPHER: ${pkt.cipherHex}</div>
+        `;
+        container.appendChild(card);
+      }
+
+      if (wasAtBottom || renderedPackets.length <= 2) {
+        container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Live countdown ticker for Burn-on-Read messages
+    setInterval(() => {
+      if (!activeChannelId || !renderedPackets.length) return;
+      const nowMs = Date.now();
+      let needsPurge = false;
+
+      document.querySelectorAll(".msg-ttl").forEach((badge) => {
+        const exp = Number(badge.dataset.expires);
+        const rem = Math.ceil((exp - nowMs) / 1000);
+        if (rem <= 0) {
+          needsPurge = true;
+        } else {
+          badge.textContent = `BURN ${rem}S`;
+        }
+      });
+
+      if (needsPurge) {
+        for (const pkt of renderedPackets) {
+          if (pkt.expiresAtMs && pkt.expiresAtMs <= nowMs) {
+            deleteDoc(doc(db, "channels", activeChannelId, "messages", pkt.id)).catch(() => {});
+          }
+        }
+      }
+    }, 1000);
+
+    // =========================================================================
+    // TRANSMIT ENCRYPTED MESSAGE
+    // =========================================================================
+    el.composerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = el.msgInput.value.trim();
+      if (!text || !cryptoKey || !currentUser || !activeChannelId) return;
+
+      el.msgInput.value = "";
+      const ttlSeconds = Number(el.selectTtl.value);
+      const nowMs = Date.now();
+      const expiresAtMs = ttlSeconds > 0 ? nowMs + ttlSeconds * 1000 : null;
+      const callsign = (localStorage.getItem("bt_callsign") || "OPERATIVE").toUpperCase();
+
+      try {
+        const encrypted = await encryptPayload(text, cryptoKey);
+        playBlip(820, 0.035);
+
+        await addDoc(collection(db, "channels", activeChannelId, "messages"), {
+          cipherHex: encrypted.cipherHex,
+          ivHex: encrypted.ivHex,
+          senderCallsign: callsign,
+          senderUid: currentUser.uid,
+          createdAt: serverTimestamp(),
+          createdAtMs: nowMs,
+          expiresAtMs
+        });
+      } catch (err) {
+        alert("TRANSMISSION FAILED: " + err.message);
+      }
+    });
+
+    // Quick Tactical Macro Chips
+    document.querySelectorAll(".macro-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const macro = chip.dataset.macro;
+        el.msgInput.value = el.msgInput.value ? `${el.msgInput.value} ${macro}` : macro;
+        el.msgInput.focus();
+        playBlip(980, 0.025);
+      });
+    });
+
+    // =========================================================================
+    // HEX VIEW, CHANNEL PURGE & PANIC LOCK
+    // =========================================================================
+    el.btnHex.addEventListener("click", () => {
+      hexMode = !hexMode;
+      el.btnHex.textContent = hexMode ? "HEX: ON" : "HEX: OFF";
+      el.btnHex.classList.toggle("active-toggle", hexMode);
+      el.feedContainer.classList.toggle("hex-mode", hexMode);
+      playBlip(740, 0.03);
+    });
+
+    el.btnPurge.addEventListener("click", async () => {
+      if (!activeChannelId) return;
+      if (!confirm("PURGE ALL ENCRYPTED PACKETS IN THIS CHANNEL?")) return;
+      try {
+        const snap = await getDocs(collection(db, "channels", activeChannelId, "messages"));
+        await Promise.all(snap.docs.map((d) => deleteDoc(d.ref)));
+        playBlip(420, 0.12, "sawtooth");
+      } catch (err) {
+        alert("PURGE FAILED: " + err.message);
+      }
+    });
+
+    function panicLock() {
+      if (unsubscribeFeed) {
+        unsubscribeFeed();
+        unsubscribeFeed = null;
+      }
+      cryptoKey = null;
+      activeChannelId = null;
+      renderedPackets = [];
+      hexMode = false;
+
+      el.feedContainer.innerHTML = "";
+      el.feedContainer.classList.remove("hex-mode");
+      el.terminalView.style.display = "none";
+      el.gateScreen.style.display = "flex";
+
+      el.statusDot.classList.remove("secure");
+      el.cryptoBadge.textContent = "LOCKED // NO KEY IN MEMORY";
+      el.cryptoBadge.classList.remove("active");
+      el.btnHex.style.display = "none";
+      el.btnHex.textContent = "HEX: OFF";
+      el.btnHex.classList.remove("active-toggle");
+      el.btnPurge.style.display = "none";
+      el.btnPanic.style.display = "none";
+
+      el.btnConnect.textContent = "INITIALIZE ENCRYPTED LINK";
+      validateConnectReady();
+    }
+
+    el.btnPanic.addEventListener("click", () => {
+      playBlip(320, 0.15, "sawtooth");
+      panicLock();
+    });
+  </script>
+</body>
+</html>
